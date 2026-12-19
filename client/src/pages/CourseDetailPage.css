@@ -1,0 +1,162 @@
+.course-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  border-radius: var(--radius-card);
+  background: var(--surface-container-low);
+}
+
+.course-icon.course-banner-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-card);
+}
+
+.course-banner-icon .material-symbols-outlined {
+  font-size: 56px;
+}
+
+.course-detail-category {
+  color: var(--tertiary);
+}
+
+.course-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.objective-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.objective-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.objective-card .objective-icon {
+  margin-bottom: var(--space-xs);
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.objective-card:nth-child(3n + 2) {
+  border-top-color: var(--tertiary);
+}
+
+.objective-card:nth-child(3n + 2) .objective-icon {
+  color: var(--tertiary);
+}
+
+.objective-card:nth-child(3n + 3) {
+  border-top-color: var(--secondary);
+}
+
+.objective-card:nth-child(3n + 3) .objective-icon {
+  color: var(--secondary);
+}
+
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.module-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 16px;
+  border: 1px solid var(--surface-container-highest);
+  border-radius: var(--radius);
+  background: var(--surface-container-lowest);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.module-row:hover {
+  background: var(--surface-container-low);
+}
+
+.module-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+.module-number.complete {
+  border-color: var(--success);
+  background: var(--surface-container-lowest);
+  color: var(--success);
+}
+
+.module-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.module-title {
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.module-meta {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secondary);
+}
+
+.module-chevron {
+  color: var(--secondary);
+}
+
+/* Sticky call to action. The shadows paint its background across the full
+   window width without widening the page; clip-path trims them below the bar. */
+.course-cta-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin-bottom: calc(-1 * var(--space-lg));
+  padding-block: var(--space-sm) calc(var(--space-sm) + env(safe-area-inset-bottom));
+  background: var(--surface-container-lowest);
+  box-shadow:
+    0 0 0 100vmax var(--surface-container-lowest),
+    0 -1px 0 100vmax var(--surface-container-highest);
+  clip-path: inset(-1px -100vmax 0);
+}
+
+.course-cta-bar .btn {
+  display: flex;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .course-banner {
+    height: 220px;
+  }
+
+  .objective-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}

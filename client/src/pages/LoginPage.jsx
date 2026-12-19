@@ -21,11 +21,10 @@ export function LoginPage() {
 
   return (
     <AuthLayout
-      eyebrow="First Aid"
       title="Welcome back!"
       subtitle="Sign in to keep building the skills and confidence to help when it counts."
     >
-      {error && <p className="auth-error">{error}</p>}
+      {error && <p className="auth-error" role="alert">{error}</p>}
 
       <div className="auth-social">
         <GoogleLogin
@@ -40,7 +39,7 @@ export function LoginPage() {
 
       <button
         type="button"
-        className="auth-button"
+        className="btn btn-primary btn-pill btn-block"
         onClick={() => navigate("/register")}
       >
         Continue with email

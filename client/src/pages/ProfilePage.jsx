@@ -1,18 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { AppHeader } from "../components/AppHeader";
-import "./app.css";
-
-function initials(name) {
-  if (!name) return "?";
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-}
+import { Icon } from "../components/Icon";
+import { initials } from "../lib/initials";
+import "./ProfilePage.css";
 
 export function ProfilePage() {
   const { user, logout } = useAuth();
@@ -31,33 +22,30 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="app-page">
-      <AppHeader />
-      <main className="courses-main">
-        <section className="courses-hero">
-          <h1>Profile</h1>
-          <p>Your account details.</p>
-        </section>
+    <div className="page">
+      <div className="page-header">
+        <h1 className="page-title">Profile</h1>
+        <p className="lead">Your account details.</p>
+      </div>
 
-        <section className="profile-card">
-          <span className="profile-avatar" aria-hidden="true">
-            {initials(user?.name)}
-          </span>
-          <div className="profile-info">
-            <span className="profile-name">{user?.name ?? "—"}</span>
-            <span className="profile-email">{user?.email ?? ""}</span>
-          </div>
-        </section>
-
+      <section className="card profile-card">
+        <span className="profile-avatar" aria-hidden="true">
+          {initials(user?.name)}
+        </span>
+        <div className="profile-info">
+          <p className="card-title">{user?.name ?? "—"}</p>
+          <p className="profile-email">{user?.email ?? ""}</p>
+        </div>
         <button
           type="button"
-          className="profile-logout-button"
+          className="btn btn-outline"
           onClick={handleLogout}
           disabled={loggingOut}
         >
+          <Icon name="logout" />
           {loggingOut ? "Logging out…" : "Log out"}
         </button>
-      </main>
+      </section>
     </div>
   );
 }

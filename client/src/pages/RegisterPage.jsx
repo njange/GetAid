@@ -30,16 +30,16 @@ export function RegisterPage() {
 
   return (
     <AuthLayout
-      eyebrow="First Aid"
       title="Create your account"
       subtitle="Start learning practical first aid and wellness skills today."
     >
-      {error && <p className="auth-error">{error}</p>}
+      {error && <p className="auth-error" role="alert">{error}</p>}
 
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
           Name
           <input
+            className="text-input"
             name="name"
             type="text"
             placeholder="Jane Doe"
@@ -52,6 +52,7 @@ export function RegisterPage() {
         <label>
           Email
           <input
+            className="text-input"
             name="email"
             type="email"
             placeholder="you@example.com"
@@ -64,6 +65,7 @@ export function RegisterPage() {
         <label>
           Password
           <input
+            className="text-input"
             name="password"
             type="password"
             placeholder="At least 8 characters"
@@ -74,7 +76,7 @@ export function RegisterPage() {
             required
           />
         </label>
-        <button className="auth-button" type="submit" disabled={submitting}>
+        <button className="btn btn-primary btn-pill btn-block" type="submit" disabled={submitting}>
           {submitting ? "Creating account..." : "Create account"}
         </button>
       </form>

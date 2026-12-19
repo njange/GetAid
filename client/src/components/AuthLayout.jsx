@@ -1,25 +1,22 @@
-import "../pages/auth.css";
+import { APP_NAME } from "../lib/appName";
+import { Icon } from "./Icon";
+import "./AuthLayout.css";
 
-export function AuthLayout({ eyebrow, title, subtitle, children }) {
+export function AuthLayout({ title, subtitle, children }) {
   return (
-    <section className="auth-page">
-      <span className="auth-bg-icon material-symbols-outlined fill" aria-hidden="true">
-        medical_services
-      </span>
+    <main className="auth-page">
+      <Icon name="medical_services" filled className="auth-bg-icon" />
 
       <div className="auth-content">
-        <div className="auth-icon-badge">
-          <span className="material-symbols-outlined fill" aria-hidden="true">
-            health_and_safety
-          </span>
+        <div className="auth-badge">
+          <Icon name="health_and_safety" filled />
         </div>
-
-        {eyebrow && <span className="auth-eyebrow">{eyebrow}</span>}
-        <h1 className="auth-title">{title}</h1>
+        <p className="auth-app-name">{APP_NAME}</p>
+        <h1 className="page-title">{title}</h1>
         {subtitle && <p className="auth-subtitle">{subtitle}</p>}
 
         <div className="auth-card">{children}</div>
       </div>
-    </section>
+    </main>
   );
 }

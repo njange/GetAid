@@ -1,0 +1,74 @@
+.overall-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.overall-card .small-label {
+  color: var(--secondary);
+}
+
+.overall-pct {
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.progress-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+
+.progress-row + .progress-row {
+  border-top: 1px solid var(--surface-container-highest);
+}
+
+.progress-row:hover {
+  background: var(--surface-container-low);
+}
+
+.progress-row-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.progress-row-link {
+  font-weight: 600;
+  color: var(--on-surface);
+  text-decoration: none;
+}
+
+/* The whole row is the click target; the link stays the only interactive element. */
+.progress-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.progress-row-link:focus-visible {
+  outline: none;
+}
+
+.progress-row-link:focus-visible::after {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
