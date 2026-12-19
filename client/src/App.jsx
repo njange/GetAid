@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
-import "./App.css";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AppLayout } from "./components/AppLayout";
 import { HubPage } from "./pages/HubPage";
 import { CoursesPage } from "./pages/CoursesPage";
 import { CourseDetailPage } from "./pages/CourseDetailPage";
@@ -15,53 +15,19 @@ function App() {
   return (
     <Routes>
       <Route
-        path="/"
         element={
           <ProtectedRoute>
-            <CoursesPage />
+            <AppLayout />
           </ProtectedRoute>
         }
-      />
-      <Route
-        path="/hub"
-        element={
-          <ProtectedRoute>
-            <HubPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/progress"
-        element={
-          <ProtectedRoute>
-            <ProgressPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <ProfilePage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/courses/:courseSlug"
-        element={
-          <ProtectedRoute>
-            <CourseDetailPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/courses/:courseSlug/lessons/:lessonSlug"
-        element={
-          <ProtectedRoute>
-            <LessonPage />
-          </ProtectedRoute>
-        }
-      />
+      >
+        <Route path="/" element={<CoursesPage />} />
+        <Route path="/hub" element={<HubPage />} />
+        <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/courses/:courseSlug" element={<CourseDetailPage />} />
+        <Route path="/courses/:courseSlug/lessons/:lessonSlug" element={<LessonPage />} />
+      </Route>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/login/email" element={<EmailLoginPage />} />
       <Route path="/register" element={<RegisterPage />} />

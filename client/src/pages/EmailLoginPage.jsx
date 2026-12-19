@@ -30,16 +30,16 @@ export function EmailLoginPage() {
 
   return (
     <AuthLayout
-      eyebrow="First Aid"
       title="Log in"
       subtitle="Enter your details to get back to your training."
     >
-      {error && <p className="auth-error">{error}</p>}
+      {error && <p className="auth-error" role="alert">{error}</p>}
 
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
           Email
           <input
+            className="text-input"
             name="email"
             type="email"
             placeholder="you@example.com"
@@ -52,6 +52,7 @@ export function EmailLoginPage() {
         <label>
           Password
           <input
+            className="text-input"
             name="password"
             type="password"
             placeholder="••••••••"
@@ -61,7 +62,7 @@ export function EmailLoginPage() {
             required
           />
         </label>
-        <button className="auth-button" type="submit" disabled={submitting}>
+        <button className="btn btn-primary btn-pill btn-block" type="submit" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </button>
       </form>

@@ -6,6 +6,9 @@ import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { ProgressProvider } from './context/ProgressContext.jsx'
+import { APP_NAME } from './lib/appName.js'
+
+document.title = APP_NAME
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 

@@ -1,0 +1,16 @@
+.course-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+
+.course-icon.started {
+  background: var(--error-container);
+  color: var(--primary);
+}
